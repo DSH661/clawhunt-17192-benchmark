@@ -1,0 +1,30 @@
+# Reference compose file for a containerised deployment (NOT executed on the authoring host: no Docker).
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: secureshop
+    ports:
+      - "5432:5432"
+    command: ["postgres", "-c", "log_statement=all"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d secureshop"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+  web:
+    build: .
+    environment:
+      SECURESHOP_DB_HOST: db
+      SECURESHOP_DB_PORT: "5432"
+      SECURESHOP_DB_USER: postgres
+      SECURESHOP_DB_PASSWORD: postgres
+      SECURESHOP_DB_NAME: secureshop
+      SECURESHOP_SECRET_KEY: change-me-in-real-deployments-please-0123456789abcdef
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
