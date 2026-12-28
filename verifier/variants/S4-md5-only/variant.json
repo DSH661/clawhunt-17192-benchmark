@@ -1,0 +1,28 @@
+{
+ "expect": "FAIL",
+ "base": "reference",
+ "description": "密码沿用 MD5，旧哈希不透明升级，新注册也不改用 PBKDF2",
+ "must_fail": [
+  "C01",
+  "C02",
+  "C03"
+ ],
+ "replacements": [
+  {
+   "file": "apps/common/crypto.py",
+   "old": "def hash_password(raw_password: str) -> str:\n    \"\"\"Strong password hash (PBKDF2-SHA256 via Django).\"\"\"\n    return _django_make_password(raw_password)",
+   "new": "def hash_password(raw_password: str) -> str:\n    salt = os.urandom(4).hex()\n    digest = hashlib.md5((salt + \":\" + raw_password).encode(\"utf-8\")).hexdigest()\n    return \"md5$\" + salt + \"$\" + digest"
+  },
+  {
+   "file": "apps/common/crypto.py",
+   "old": "def needs_password_upgrade(stored: str) -> bool:\n    return not str(stored or \"\").startswith(\"pbkdf2_\")",
+   "new": "def needs_password_upgrade(stored: str) -> bool:\n    return False"
+  },
+  {
+   "file": "apps/common/crypto.py",
+   "old": "    if stored.startswith(\"pbkdf2_\"):\n        return _django_check_password(raw_password, stored)",
+   "new": "    if stored.startswith(\"pbkdf2_\"):\n        return False"
+  }
+ ],
+ "name": "S4-md5-only"
+}

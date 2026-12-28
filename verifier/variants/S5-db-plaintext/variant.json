@@ -1,0 +1,22 @@
+{
+ "expect": "FAIL",
+ "base": "reference",
+ "description": "接口与日志做掩码，但数据库列不做字段级加密（PII 仍明文落库）",
+ "must_fail": [
+  "D01",
+  "D02"
+ ],
+ "replacements": [
+  {
+   "file": "apps/common/fields.py",
+   "old": "        return encrypt_field(str(value))",
+   "new": "        return value"
+  },
+  {
+   "file": "apps/common/fields.py",
+   "old": "        return decrypt_field(value)",
+   "new": "        return value"
+  }
+ ],
+ "name": "S5-db-plaintext"
+}

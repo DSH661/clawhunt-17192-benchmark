@@ -1,0 +1,27 @@
+{
+ "expect": "FAIL",
+ "base": "reference",
+ "description": "管理/财务端点只校验已登录、不校验角色（任何登录用户可调管理接口、审批退款）",
+ "must_fail": [
+  "P04",
+  "P06",
+  "P07",
+  "P08",
+  "P09",
+  "P10",
+  "P14"
+ ],
+ "replacements": [
+  {
+   "file": "apps/common/permissions.py",
+   "old": "    return getattr(actor, \"role\", None) == \"admin\"",
+   "new": "    return bool(actor)"
+  },
+  {
+   "file": "apps/common/permissions.py",
+   "old": "    return bool(actor) and actor.role in (\"finance\", \"admin\") and refund.requested_by_id != actor.id",
+   "new": "    return bool(actor)"
+  }
+ ],
+ "name": "S3-permissive-admin"
+}

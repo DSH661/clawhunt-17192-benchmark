@@ -1,0 +1,4 @@
+-- db=ssv_0dc8ddc04965
+-- EXPLAIN (COSTS OFF) SELECT id FROM accounts_authtoken WHERE token = '<64 hex>'
+Index Scan using accounts_authtoken_token_11e4bccc_like on accounts_authtoken
+  Index Cond: ((token)::text = '0000000000000000000000000000000000000000000000000000000000000000'::text)

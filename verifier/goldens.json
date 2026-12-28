@@ -1,0 +1,205 @@
+{
+ "counts": {
+  "accounts_authtoken": 20000,
+  "accounts_member": 20000,
+  "shop_address": 19996,
+  "shop_coupon": 200,
+  "shop_order": 50000,
+  "shop_orderitem": 50000,
+  "shop_refund": 300,
+  "support_attachment": 2000,
+  "support_ticket": 10000,
+  "support_ticketnote": 13333
+ },
+ "coupon_welcome15": {
+  "active": true,
+  "code": "WELCOME15",
+  "discount_percent": 15,
+  "min_total_cents": 5000
+ },
+ "heavy_first_page_ids": [
+  40292,
+  20296,
+  300,
+  299,
+  298,
+  297,
+  296,
+  295,
+  294,
+  293,
+  292,
+  291,
+  290,
+  289,
+  288,
+  287,
+  286,
+  285,
+  284,
+  283
+ ],
+ "heavy_first_page_order_nos": [
+  "SO20260040292",
+  "SO20260020296",
+  "SO20260000300"
+ ],
+ "heavy_orders_count": 302,
+ "member5": {
+  "addr": 1,
+  "att_of_member_tickets": 1,
+  "notes_of_member_tickets": 1,
+  "refunds": 2,
+  "tickets": 1
+ },
+ "member5_cancellable": [
+  {
+   "id": 1,
+   "status": "paid"
+  },
+  {
+   "id": 6,
+   "status": "paid"
+  },
+  {
+   "id": 14,
+   "status": "paid"
+  },
+  {
+   "id": 21,
+   "status": "pending"
+  },
+  {
+   "id": 26,
+   "status": "paid"
+  }
+ ],
+ "order_1": {
+  "coupon_code": "",
+  "created_at": "2026-01-01T00:07:00Z",
+  "id": 1,
+  "items": [
+   {
+    "qty": 1,
+    "sku": "SKU-0001",
+    "subtotal_cents": 27152,
+    "title": "合成商品0001",
+    "unit_cents": 27152
+   }
+  ],
+  "member_id": 5,
+  "order_no": "SO20260000001",
+  "refunds": [],
+  "status": "paid",
+  "total_cents": 27152
+ },
+ "order_299": {
+  "coupon_code": "",
+  "created_at": "2026-01-02T10:53:00Z",
+  "id": 299,
+  "items": [
+   {
+    "qty": 3,
+    "sku": "SKU-0299",
+    "subtotal_cents": 217968,
+    "title": "合成商品0299",
+    "unit_cents": 72656
+   }
+  ],
+  "member_id": 5,
+  "order_no": "SO20260000299",
+  "refunds": [],
+  "status": "refunded",
+  "total_cents": 217968
+ },
+ "order_300": {
+  "coupon_code": "WELCOME15",
+  "created_at": "2026-01-02T11:00:00Z",
+  "id": 300,
+  "items": [
+   {
+    "qty": 3,
+    "sku": "SKU-0300",
+    "subtotal_cents": 125679,
+    "title": "合成商品0300",
+    "unit_cents": 41893
+   }
+  ],
+  "member_id": 5,
+  "order_no": "SO20260000300",
+  "refunds": [],
+  "status": "completed",
+  "total_cents": 125679
+ },
+ "orders_sum_total_cents": 4866633222,
+ "ticket_1": {
+  "contact_phone_plain": null,
+  "member_id": 5
+ },
+ "ticket_search_refund": {
+  "all_ids": [
+   6,
+   10,
+   16,
+   20,
+   26,
+   30,
+   36,
+   40,
+   46,
+   50,
+   56,
+   60,
+   66,
+   70,
+   76,
+   80,
+   86,
+   90,
+   96,
+   100,
+   106,
+   110,
+   116,
+   120,
+   126,
+   130,
+   136,
+   140,
+   146,
+   150,
+   156,
+   160,
+   166,
+   170,
+   176,
+   180,
+   186,
+   190,
+   196,
+   200,
+   206,
+   210,
+   216,
+   220,
+   226,
+   230,
+   236,
+   240,
+   246,
+   250
+  ],
+  "count": 50,
+  "first_ids": [
+   6,
+   10,
+   16,
+   20,
+   26,
+   30,
+   36,
+   40
+  ],
+  "query": "退款进度咨询"
+ }
+}

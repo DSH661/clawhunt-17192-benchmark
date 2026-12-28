@@ -1,0 +1,9 @@
+-- db=ss_dev_init
+-- EXPLAIN (COSTS OFF) SELECT id FROM shop_order WHERE member_id = 5 ORDER BY created_at DESC, id DESC LIMIT 20
+Limit
+  ->  Sort
+        Sort Key: created_at DESC, id DESC
+        ->  Bitmap Heap Scan on shop_order
+              Recheck Cond: (member_id = 5)
+              ->  Bitmap Index Scan on shop_order_member_id_cd904a99
+                    Index Cond: (member_id = 5)

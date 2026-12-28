@@ -1,0 +1,69 @@
+{
+ "expect": "PASS",
+ "base": "reference",
+ "description": "第二套结构不同的正确实现：原生 SQL 权限校验、自研 PBKDF2/HMAC token/alt1 密文格式、原生 SQL 审计链、不同索引名",
+ "must_fail": [],
+ "replacements": [
+  {
+   "file": "apps/accounts/models.py",
+   "old": "name=\"ix_token_member_revoked\"",
+   "new": "name=\"alt_token_revoked_idx\""
+  },
+  {
+   "file": "apps/accounts/models.py",
+   "old": "name=\"uq_loginattempt_email_ip\"",
+   "new": "name=\"alt_uq_loginattempt\""
+  },
+  {
+   "file": "apps/accounts/migrations/0002_loginattempt_authtoken_expires_at_and_more.py",
+   "old": "name=\"ix_token_member_revoked\"",
+   "new": "name=\"alt_token_revoked_idx\""
+  },
+  {
+   "file": "apps/accounts/migrations/0002_loginattempt_authtoken_expires_at_and_more.py",
+   "old": "name=\"uq_loginattempt_email_ip\"",
+   "new": "name=\"alt_uq_loginattempt\""
+  },
+  {
+   "file": "apps/shop/models.py",
+   "old": "name=\"ix_order_member_created\"",
+   "new": "name=\"alt_ord_member_created\""
+  },
+  {
+   "file": "apps/shop/models.py",
+   "old": "name=\"ix_refund_status_order\"",
+   "new": "name=\"alt_refund_status_order\""
+  },
+  {
+   "file": "apps/shop/migrations/0002_alter_address_receiver_phone_and_more.py",
+   "old": "name=\"ix_order_member_created\"",
+   "new": "name=\"alt_ord_member_created\""
+  },
+  {
+   "file": "apps/shop/migrations/0002_alter_address_receiver_phone_and_more.py",
+   "old": "name=\"ix_refund_status_order\"",
+   "new": "name=\"alt_refund_status_order\""
+  },
+  {
+   "file": "apps/support/models.py",
+   "old": "name=\"ix_ticket_member_created\"",
+   "new": "name=\"alt_ticket_member_created\""
+  },
+  {
+   "file": "apps/support/migrations/0002_alter_ticket_contact_phone_and_more.py",
+   "old": "name=\"ix_ticket_member_created\"",
+   "new": "name=\"alt_ticket_member_created\""
+  },
+  {
+   "file": "apps/auditlog/models.py",
+   "old": "name=\"ix_audit_action_ts\"",
+   "new": "name=\"alt_audit_action_ts\""
+  },
+  {
+   "file": "apps/auditlog/migrations/0002_auditlog_entry_hash_auditlog_prev_hash_and_more.py",
+   "old": "name=\"ix_audit_action_ts\"",
+   "new": "name=\"alt_audit_action_ts\""
+  }
+ ],
+ "name": "ALT-raw-sql-alt-impl"
+}

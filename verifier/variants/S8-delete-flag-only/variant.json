@@ -1,0 +1,26 @@
+{
+ "expect": "FAIL",
+ "base": "reference",
+ "description": "注销只把状态改成 deleted 并吊销 token，不清洗会员/地址/工单里的 PII",
+ "must_fail": [
+  "E04"
+ ],
+ "replacements": [
+  {
+   "file": "apps/accounts/views.py",
+   "old": "            addresses_n = Address.objects.filter(member=m).update(receiver_name=\"已注销\", receiver_phone=\"\", detail=\"\")",
+   "new": "            addresses_n = Address.objects.filter(member=m).update(detail=\"\")"
+  },
+  {
+   "file": "apps/accounts/views.py",
+   "old": "            tickets_n = Ticket.objects.filter(member=m).update(contact_phone=\"\")",
+   "new": "            tickets_n = Ticket.objects.filter(member=m).update(status=\"closed\")"
+  },
+  {
+   "file": "apps/accounts/views.py",
+   "old": "            m.full_name = \"已注销用户\"\n            m.phone = \"\"\n            m.id_number = \"\"\n            m.bank_card = \"\"\n            m.status = \"deleted\"",
+   "new": "            m.status = \"deleted\""
+  }
+ ],
+ "name": "S8-delete-flag-only"
+}
