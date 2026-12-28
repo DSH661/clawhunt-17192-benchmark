@@ -1,0 +1,9 @@
+[07:06:03Z] copied package to clean temp dir (218 files)
+[07:06:03Z] clean copy make_manifest --check exit=0 :: manifest: ok (files=217 missing=0 extra=0 mismatched=0)
+[07:06:04Z] git apply reference-solution.patch on fresh initial copy: exit=0
+[07:06:14Z] patched fresh copy legacy tests: exit=0 ran22=True
+[07:06:45Z] verifier task/initial (clean copy): TOTAL 18/71 passed, 53 failed (71 checks) in 30.8s -> FAIL
+[07:07:33Z] verifier solution/reference (clean copy): TOTAL 71/71 passed, 0 failed (71 checks) in 48.5s -> PASS
+[07:07:33Z] total elapsed 90.3s
+[07:07:33Z] # clean-repro: OK
+# clean-repro: OK

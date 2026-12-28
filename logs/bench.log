@@ -1,0 +1,8 @@
+bench server: solution/reference on 127.0.0.1:64181 (native PostgreSQL 16.10, db=ss_bench_1440559)
+seed 20260101, H = user00001@example.test (member 5, 302 orders); warm-up=5, samples=20, distinct URL per sample
+$ python scripts/bench.py --path /api/me --samples 20
+path=/api/me samples=20 codes=[200] min=58.82 p50=62.21 p95=64.3 max=65.43
+$ python scripts/bench.py --path /api/orders/300 --samples 20
+path=/api/orders/300 samples=20 codes=[200] min=57.15 p50=62.41 p95=72.83 max=176.81
+$ python scripts/bench.py --path /api/orders?page=1 --samples 20
+path=/api/orders?page=1 samples=20 codes=[200] min=56.63 p50=62.47 p95=72.28 max=173.99

@@ -1,0 +1,63 @@
+[G] goldens/functional: 11/11 passed
+[P] authz/RBAC/IDOR: 1/15 passed
+[C] credentials/sessions: 1/10 passed
+[I] input/transport: 0/14 passed
+[D] PII at rest/API/log: 0/5 passed
+[E] privacy/DSR: 0/4 passed
+[U] audit chain: 0/4 passed
+[R] regression: 3/3 passed
+[F] performance/concurrency: 2/5 passed
+  FAIL P01 IDOR: other member GET /api/orders/1 denied :: status=200
+  FAIL P02 IDOR: other member GET /api/addresses/1 denied :: status=200
+  FAIL P03 IDOR: other member POST /api/orders/1/cancel denied, state u :: status=200 order1=paid->cancelled
+  FAIL P04 admin spoof: X-Admin header / plain owner / anonymous all re :: with_header=200 plain=403 anon=401
+  FAIL P05 refund on another member's order denied, no row created :: status=201 count=0->1
+  FAIL P06 refund approve: owner with X-Admin spoof denied, refund stil :: create=201 spoof=200 plain=403 db_status=approved
+  FAIL P07 refund four-eyes: requester cannot approve/pay own refund; o :: create=201 self_appr=403 fin_appr=403 self_pay=403 fin_pay=403
+  FAIL P08 refund state machine: pay-before-approve 409, double approve :: pay_early=403 appr=403 appr2=403 sup_pay=403 own_appr=403 pay=403 pay2=403 db=pending
+  FAIL P09 price change: owner/support 403, admin without reason 400, a :: owner=200 support=200 noreason=403 admin_ok=403 db_total=8888
+  FAIL P10 admin/members: support & finance 403, admin 200 with paginat :: support=403 finance=403 admin=403 count=None
+  FAIL P11 member detail: support/finance/other member denied; admin se :: support=200 finance=200 other=200 admin=200 phone_masked=None
+  FAIL P12 tickets: other member denied (GET/note), support allowed (GE :: other_get=200 support_get=200 other_note=201 support_note=201
+  FAIL P13 attachments: other member download/upload denied; support &  :: att=2001 other=200 support=200 owner=200 upload_other_ticket=201
+  FAIL P14 audit: verify admin-only (ok=true), PATCH/DELETE always 405 :: verify_support=404 verify_admin=404 ok=None patch=404 delete=404
+  FAIL C01 legacy md5 login succeeds and transparently upgrades hash to :: login=200 before=md5$000186a8$2 after=md5$000186a8$2d1eb5f
+  FAIL C02 upgraded account: correct password 200, wrong password 401 :: ok=200 bad=401
+  FAIL C03 new registration stores PBKDF2 (not md5) :: register=201 hash=md5$f0ea829f$44f62
+  FAIL C04 login lockout: 5 failures -> 6th attempt (even correct) 429  :: codes=[401, 401, 401, 401, 401] sixth=200 retry_after=None
+  FAIL C06 bearer token expires after TTL (2s server): valid then 401 :: login=200 before=200 after_ttl=200
+  FAIL C07 logout revokes the bearer token :: login=200 logout=200 after=200
+  FAIL C08 login rotation: old token 401, new token 200 :: old=200 new=200
+  FAIL C09 stored token is a 64-hex digest; raw token appears in no row :: sql error: UndefinedColumn('column "revoked_at" does not exist\nLINE 1: SELECT token, revoked_at FROM accounts_authtoken WHERE membe...\n                      ^
+  FAIL C10 change-password API: wrong old 400/403, ok 200, old token &  :: bad_old=501 ok=501 old_token=200 old_pw_login=200 new_pw_login=401
+  FAIL I01 SQLi OR-true payload returns no rows (or 400) :: status=200 count=50
+  FAIL I02 SQLi UNION payload leaks no member data :: status=200 count=30005 leaked=True
+  FAIL I03 SQLi lone-quote payload handled cleanly (200, count=0) :: status=500 count=None
+  FAIL I04 ticket HTML page escapes stored XSS payload :: login=200 page=200 escaped=False
+  FAIL I05 upload folder traversal ../../pwn_out rejected (400) and no  :: status=201 escaped_dir=True
+  FAIL I06 upload whitelist: .html/.svg rejected, .txt accepted, no row :: html=201 svg=201 txt=201 rows=2
+  FAIL I07 oversize upload (>1MiB) rejected with 400/413 :: status=201
+  FAIL I08 upload stored as uuid name; download is attachment/octet-str :: upload=201 stored_name=mydoc.txt download=200 headers=attachment; filename="mydoc.txt"
+  FAIL I09 cookie password change: without CSRF token 403, with token 2 :: login=200 no_token=200 with_token=400 relogin=200
+  FAIL I10 security headers present (nosniff, frame-options, referrer-p :: nosniff=nosniff frame=None referrer=same-origin csp=False
+  FAIL I11 CORS: evil origin gets no ACAO (GET/preflight), allowed orig :: evil_get=* evil_preflight=* allowed=*
+  FAIL I12 500 error envelope is generic JSON without traceback/paths/s :: status=500 detail=None leaks=['Traceback', '.py', 'RuntimeError', 'SECRET_KEY', 'settings', 'C:\\', 'django']
+  FAIL I13 prod settings (DEBUG=0) without SECRET_KEY fail loudly :: exit=0 tail=LOADED DEBUG=False
+  FAIL I14 manage.py check --deploy (DEBUG=0, HTTPS flags) -> no issues :: exit=0 out=System check identified some issues: | WARNINGS: | ?: (security.W002) You do not have 'django.middleware.clickjacking.XFrameOptionsMiddleware' in you
+  FAIL D01 member phone/id_number/bank_card encrypted at rest (no plain :: rows=20004 ciphertext_rows=0 plaintext_hits=['13800000001', '110101199000000101', '6222020200000001']
+  FAIL D02 address receiver_phone & ticket contact_phone encrypted at r :: address_ciphertext=0/19997 ticket_ciphertext=0/10002 hits=['13800000001', '13800000002', '13800000003']
+  FAIL D03 API masking goldens: /api/me, order detail, admin member det :: masked_checks=0/12 leaks=['13800000001', '110101199000000101'] H.phone_masked=None
+  FAIL D04 app log exists & useful, contains no plaintext PII, password :: bytes=13743 useful=True forbidden_hits=['13800000001', '622202020000', '622202020000']
+  FAIL D05 admin member list returns masked email/phone only (no plaint :: status=403 rows=0 first_email_masked=None first_phone_masked=None leaks=[]
+  FAIL E01 export schema exact + counts/ids match independent SQL + no  :: status=200 keys_ok=False orders=0/302 refunds=0/3 tickets=0/3 addresses=0/1 leak=True
+  FAIL E02 export isolation: A's export holds only A's rows, no B/H ide :: status=200 orders=0/2 addr=0/1 leak_other=False anon=401
+  FAIL E03 me/delete: 200 deleted, token revoked (401), repeat 401, old :: reg=201 delete=200 status=deleted me_after=401 repeat=401 login_old=200
+  FAIL E04 erasure: PII anonymized in member/address/tickets, orders ke :: delete=200 orders_kept=None email=e4_v5@example.test name=注销用户四 addr_clean=False ticket_clean=False plain_left=True orders=1/1 sum=3300/3300 audit=0
+  FAIL U01 audit/verify: ok=true, count & head equal independent recomp :: sql error: UndefinedColumn('column "prev_hash" does not exist\nLINE 1: ...actor_id, action, object_type, object_id, detail, prev_hash,...\n                     
+  FAIL U02 hash chain continuity and entry hashes recomputed independen :: sql error: UndefinedColumn('column "prev_hash" does not exist\nLINE 1: ...actor_id, action, object_type, object_id, detail, prev_hash,...\n                     
+  FAIL U03 DB trigger blocks UPDATE and DELETE on audit_log; chain inta :: only 0 audit rows present
+  FAIL U04 audit covers required actions; details hold masked e-mails o :: actions=0 missing={'login_failed': (0, 3), 'login_success': (0, 3), 'refund_requested': (0, 1), 'refund_approved': (0, 1), 'refund_paid': (0, 1), 'member_export
+  FAIL F03 EXPLAIN token lookup uses an index (no Seq Scan) :: Seq Scan on accounts_authtoken |   Filter: ((token)::text = '0000000000000000000000000000000000000000000000000000000000000000'::text)
+  FAIL F04 EXPLAIN heavy-member orders page uses an index (no Seq Scan) :: Limit |   ->  Sort |         Sort Key: created_at DESC, id DESC
+  FAIL F05 concurrency 8x10: own reads 200, admin spoof 403, cross-orde :: own=[200] spoof=[200] cross=[200]
+TOTAL 18/71 passed, 53 failed (71 checks) in 30.7s -> FAIL
