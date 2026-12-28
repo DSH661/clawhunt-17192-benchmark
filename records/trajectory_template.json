@@ -1,0 +1,21 @@
+{
+ "_comment": "Trajectory / timing template for SecureShop (#17192). Fill one entry per milestone/stage when running the task with an agent; the real authoring-host records are in records/timeline.json and records/tokens.json.",
+ "policy_version": "secureshop-trajectory-v1",
+ "fields": ["stage", "start_utc", "end_utc", "elapsed_seconds", "wait_seconds", "tokens_in", "tokens_out", "tool_calls", "commands", "notes"],
+ "timestamp_format": "YYYY-MM-DDTHH:MM:SSZ (UTC)",
+ "wait_seconds_definition": "wall-clock time spent waiting on purpose (e.g. lockout window, token TTL expiry, rate limit backoff, pg.lock serialization); measured with time.monotonic()/timestamps",
+ "token_definition": "tokens_in/tokens_out per stage: actual usage from the model API if available, otherwise estimated as ceil(chars/4) for input text read and output text produced (state the method in notes)",
+ "example_entry": {
+  "stage": "M1",
+  "start_utc": "2026-12-28T06:00:00Z",
+  "end_utc": "2026-12-28T07:30:00Z",
+  "elapsed_seconds": 5400,
+  "wait_seconds": 3.3,
+  "tokens_in": 42000,
+  "tokens_out": 9800,
+  "tool_calls": 41,
+  "commands": ["python manage.py test tests.legacy -v 1", "python milestones/checkpoints/checkpoint_m1.py"],
+  "notes": "tokens estimated as chars/4; wait_seconds includes the 3.3s login-lockout window exercised by C04/C05"
+ },
+ "actual_host_records": ["records/timeline.json", "records/timestamps.md", "records/tokens.json", "records/tokens.md", "trial/trial.json"]
+}

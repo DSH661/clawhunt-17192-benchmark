@@ -1,0 +1,109 @@
+{
+ "policy_version": "secureshop-timeline-v1",
+ "generated_at_utc": "2026-12-28T07:08:19Z",
+ "timezone": "UTC",
+ "wait_seconds_definition": "判分器内部真实等待：C04/C05 登录锁定窗口 3.3s + C06 token TTL 2.5s = 5.8s/次 verifier 运行（每变体/变异体/试做同）；pg.lock 串行等待实测 0s（无争用，仅排队）",
+ "source": "verifier/discrimination/mutation/trial JSON 的 generated_at_utc/elapsed_seconds、logs/clean-repro.log 的 UTC 时间戳、工件 mtime",
+ "stages": [
+  {
+   "stage": "S0 读单与基线核对（#17192 订单/旧 env/环境）",
+   "start_utc": "2026-12-28T06:09:28Z",
+   "end_utc": "2026-12-28T06:15:48Z",
+   "elapsed_seconds": 380.2,
+   "wait_seconds": 0.0,
+   "notes": "读取订单全文/素材/bid 草稿，确认 PG16/venv 依赖"
+  },
+  {
+   "stage": "S1 initial workspace + 22 条遗留契约 + 迁移/seed 首跑",
+   "start_utc": "2026-12-28T06:15:48Z",
+   "end_utc": "2026-12-28T06:19:05Z",
+   "elapsed_seconds": 196.5,
+   "wait_seconds": 0.0,
+   "notes": "Django 工程/4 应用/种子脚本/遗留测试/模板；makemigrations、migrate（0.6s）、seed（4.5s，20k/50k/10k）与 22 tests（0.23s）首跑通过"
+  },
+  {
+   "stage": "S2 reference 参考解 + 4 个 0002 迁移",
+   "start_utc": "2026-12-28T06:19:05Z",
+   "end_utc": "2026-12-28T06:24:06Z",
+   "elapsed_seconds": 301.1,
+   "wait_seconds": 0.0,
+   "notes": "重写 settings/crypto/permissions/auth/middleware/views/audit/fields 与数据迁移/触发器；migrate+seed（5.9s）+22 tests（9.3s）实跑通过"
+  },
+  {
+   "stage": "S3 独立 verifier 71 项 + 金标准 + 变体/ALT + 调试",
+   "start_utc": "2026-12-28T06:24:06Z",
+   "end_utc": "2026-12-28T06:35:07Z",
+   "elapsed_seconds": 661.1,
+   "wait_seconds": 5.8,
+   "notes": "common/actors/9 检查模块/run_verifier/check_discrimination/10 变体/金标准；3 轮 reference 调试（含 3.3s 锁定等待与 2.5s token TTL 等待）并完成 patch 生成与校验"
+  },
+  {
+   "stage": "S4a 正式判分：task/initial（空提交）",
+   "start_utc": "2026-12-28T06:35:07Z",
+   "end_utc": "2026-12-28T06:35:38Z",
+   "elapsed_seconds": 30.7,
+   "wait_seconds": 5.8,
+   "notes": "verifier/initial-report.json：18/71 PASS、53 FAIL（setup 6.37s）"
+  },
+  {
+   "stage": "S4b 正式判分：solution/reference（参考解）",
+   "start_utc": "2026-12-28T06:35:37Z",
+   "end_utc": "2026-12-28T06:36:29Z",
+   "elapsed_seconds": 51.2,
+   "wait_seconds": 5.8,
+   "notes": "verifier/report.json：71/71 PASS（setup 7.42s）"
+  },
+  {
+   "stage": "S5 判别度 10 变体（S1–S9 + ALT）",
+   "start_utc": "2026-12-28T06:36:35Z",
+   "end_utc": "2026-12-28T06:44:10Z",
+   "elapsed_seconds": 454.5,
+   "wait_seconds": 58.0,
+   "notes": "overall_ok=true：9 个偷懒变体全部命中 must_fail；ALT 71/71 PASS；总耗时 454.5s"
+  },
+  {
+   "stage": "S6 变异测试 14 个单缺陷变异体（M01–M14）",
+   "start_utc": "2026-12-28T06:44:24Z",
+   "end_utc": "2026-12-28T06:55:59Z",
+   "elapsed_seconds": 695.0,
+   "wait_seconds": 81.2,
+   "notes": "killed=14 / alive=0；耗时 695.0s（含按顺序等待 pg.lock 释放后启动）"
+  },
+  {
+   "stage": "S7 模型试做三档（empty / partial / full）",
+   "start_utc": "2026-12-28T06:56:01Z",
+   "end_utc": "2026-12-28T06:58:10Z",
+   "elapsed_seconds": 129.0,
+   "wait_seconds": 17.4,
+   "notes": "empty 18/71 FAIL；partial（M1–M3+流程）65/71 FAIL（D01/D02/U01/U02/U03/E04）；full 71/71 PASS"
+  },
+  {
+   "stage": "S8 里程碑检查点 M0–M6 实跑",
+   "start_utc": "2026-12-28T06:58:10Z",
+   "end_utc": "2026-12-28T07:03:48Z",
+   "elapsed_seconds": 338.3,
+   "wait_seconds": 40.6,
+   "notes": "checkpoint_m1..m6 全过（30.8+52.5+51.1+51.2+50.9+51.6+49.9s 量级）；m0 修正 _lib 分组断言后重跑 30.9s 通过；logs/milestones.log 7 个 OK"
+  },
+  {
+   "stage": "S9 遗留契约/bench/evidence 佐证",
+   "start_utc": "2026-12-28T07:03:48Z",
+   "end_utc": "2026-12-28T07:04:13Z",
+   "elapsed_seconds": 25.0,
+   "wait_seconds": 0.0,
+   "notes": "全新副本 legacy tests（initial 0.6s / reference 9.6s）；bench.py 实测 /api/me、/api/orders/300、/api/orders?page=1；evidence EXPLAIN 对比"
+  },
+  {
+   "stage": "S10 clean-repro（全新拷贝）+ 打包固定点（package-report/check_package.log/MANIFEST）",
+   "start_utc": "2026-12-28T07:06:03Z",
+   "end_utc": "2026-12-28T07:08:19Z",
+   "elapsed_seconds": 136.7,
+   "wait_seconds": 0.0,
+   "notes": "clean copy manifest ok → 补丁应用 → 22 tests → initial 18/71 FAIL → reference 71/71 PASS（90.3s）→ 记录/打包自检不动点"
+  }
+ ],
+ "totals": {
+  "elapsed_seconds": 3531.3,
+  "wait_seconds": 214.6
+ }
+}
