@@ -1,0 +1,4 @@
+-- db=ss_dev_init
+-- EXPLAIN (COSTS OFF) SELECT id FROM accounts_authtoken WHERE token = '<64 hex>'
+Seq Scan on accounts_authtoken
+  Filter: ((token)::text = '0000000000000000000000000000000000000000000000000000000000000000'::text)

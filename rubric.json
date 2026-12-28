@@ -1,0 +1,64 @@
+{
+ "policy_version": "secureshop-rubric-v1",
+ "title": "SecureShop 会员交易平台 · 安全加固与合规改造（#17192 / 来源单号 #08179）验收 rubric",
+ "pass_rule": "6 条来源验收标准逐条做『是/否』判定；全部为『是』= 通过（任一为『否』= 不通过）。总分 100 = 验收标准 6×12 分（72）+ 证据与工程质量 28 分。",
+ "total_points": 100,
+ "criteria": [
+  {
+   "id": "AC1",
+   "harbor_criterion": "一个 Harbor 任务环境「电商交易·安全加固与合规改造」：任务说明、环境、参考解、判分测试齐全，环境可稳定复现",
+   "weight": 12, "verdict": "yes", "score": 12,
+   "deliverables": ["task.toml", "instruction.md", "environment/Dockerfile", "task/TASK.md", "task/docs/{baseline,repro}.md", "task/initial/", "solution/reference/", "solution/reference-solution.patch", "verifier/", "tests/test.sh", "solution/solve.sh"],
+   "verification": "tools/check_package.py --no-write → 5/5 parts present + manifest ok；clean_repro.py 在全新临时拷贝中复跑任务包自检、补丁应用、22 条遗留契约、initial FAIL、reference PASS（logs/clean-repro.log 以 # clean-repro: OK 结束）；环境为原生 PostgreSQL 16.10 实测，Docker/Harbor 未在本机执行已如实注明（task/docs/repro.md）。",
+   "evidence": ["README.md", "task/TASK.md", "task/docs/repro.md", "logs/clean-repro.log", "logs/check_package.log", "package-report.json", "MANIFEST.sha256"]
+  },
+  {
+   "id": "AC2",
+   "harbor_criterion": "参考解通过判分，空提交不通过",
+   "weight": 12, "verdict": "yes", "score": 12,
+   "deliverables": ["solution/reference/", "verifier/report.json", "verifier/initial-report.json"],
+   "verification": "verifier/run_verifier.py --target solution/reference → 71/71 PASS（overall PASS）；--target task/initial（空提交/原样）→ 18/71 PASS、53 FAIL（overall FAIL）；trial 三档空/部分/完整同样为 FAIL / FAIL / PASS（trial/trial.json）。",
+   "evidence": ["verifier/report.json", "verifier/initial-report.json", "logs/verifier-reference.log", "logs/verifier-initial.log", "trial/trial.json"]
+  },
+  {
+   "id": "AC3",
+   "harbor_criterion": "测试经变异测试验证并附结果",
+   "weight": 12, "verdict": "yes", "score": 12,
+   "deliverables": ["tools/mutate_tests.py", "verifier/mutation-report.json", "verifier/check_discrimination.py", "verifier/discrimination-report.json"],
+   "verification": "14 个单缺陷代码变异体（M01–M14）逐一双缺陷回退到参考解副本并运行官方 verifier：killed=14、alive=0，每个变异体命中其 expected_kill；另有 9 个偷懒/不完整变体 S1–S9 全部 overall=FAIL 且 must_fail_missing=[]，第二套正确实现 ALT 71/71 PASS（overall_ok=true, 10/10）。",
+   "evidence": ["verifier/mutation-report.json", "logs/mutation.log", "verifier/discrimination-report.json", "logs/discrimination.log", "verifier/variants/"]
+  },
+  {
+   "id": "AC4",
+   "harbor_criterion": "附里程碑拆解、依赖图、各里程碑检查点",
+   "weight": 12, "verdict": "yes", "score": 12,
+   "deliverables": ["milestones/milestones.md", "milestones/dag.md", "milestones/checkpoints/checkpoint_m0.py … checkpoint_m6.py", "milestones/checkpoints/_lib.py", "milestones/checkpoints/README.md"],
+   "verification": "7 个里程碑（M0 基线 → M1 权限/IDOR → M2 凭据会话 → M3 输入传输 → M4 PII 脱敏+审计链 → M5 退款/改价+数据主体权利 → M6 性能索引/并发/全量）含 Mermaid + 文本 DAG、逐里程碑输入/输出/验证命令/通过标准；7 个检查点脚本真实调用独立 verifier 并断言通过/失败（logs/milestones.log 7 个 OK）。",
+   "evidence": ["milestones/milestones.md", "milestones/dag.md", "milestones/checkpoints/", "logs/milestones.log"]
+  },
+  {
+   "id": "AC5",
+   "harbor_criterion": "交付前完成一次模型试做与反作弊审计并附记录（含时间戳/等待时长/token 记录）",
+   "weight": 12, "verdict": "yes", "score": 12,
+   "deliverables": ["trial/TRIAL.md", "trial/trial.json", "logs/trial.log", "audit/ANTI_CHEAT.md", "audit/anti_cheat_checks.json", "records/timeline.json", "records/timestamps.md", "records/tokens.json", "records/tokens.md", "records/trajectory_template.json"],
+   "verification": "三档试做（empty 18/71 FAIL → partial 部分分 FAIL → full 71/71 PASS）记录时间戳、耗时、失败 ID 与 token 估算（trial.json + logs/trial.log）；反作弊审计 14 项全部 pass 并附证据（anti_cheat_checks.json）；时间戳/等待时长（含 3.3 s 锁定等待、2.5 s TTL 等待、pg.lock 串行等待）与 token 记录/模板齐全。",
+   "evidence": ["trial/", "audit/", "records/", "logs/trial.log"]
+  },
+  {
+   "id": "AC6",
+   "harbor_criterion": "附来源与授权说明",
+   "weight": 12, "verdict": "yes", "score": 12,
+   "deliverables": ["SOURCES.md", "LICENSE", "THIRD-PARTY.md", "UNIQUENESS.md"],
+   "verification": "SOURCES.md：全原创 + 固定种子 20260101 纯合成数据 + 无真实生产数据/PII/凭证 + 来源可追溯；LICENSE：MIT + 中英文明确允许 AI 训练/评测/改写/再分发；THIRD-PARTY.md：无随包第三方，仅列 Django/DRF/psycopg/pytest/PostgreSQL 依赖许可证；UNIQUENESS.md：与 #20190/#19484/#19259 的差异；包内秘密扫描 0 命中。",
+   "evidence": ["SOURCES.md", "LICENSE", "THIRD-PARTY.md", "UNIQUENESS.md", "tools/check_package.py"]
+  }
+ ],
+ "quality_scoring": [
+  {"id": "Q1", "item": "判分器独立性（不 import 目标；仅 HTTP/独立 psycopg/PG 日志/子进程）", "points": 6, "score": 6, "evidence": ["verifier/common.py", "tools/check_package.py [4/5]"]},
+  {"id": "Q2", "item": "71 项检查广度与零容差（权限矩阵/凭据/输入/PII/审计/DSR/回归/性能并发）", "points": 6, "score": 6, "evidence": ["verifier/checks_*.py", "verifier/goldens.json"]},
+  {"id": "Q3", "item": "判别度与 ALT：不完整/规避实现必败，不同正确实现可通过", "points": 6, "score": 6, "evidence": ["verifier/discrimination-report.json", "verifier/variants/ALT-raw-sql-alt-impl/"]},
+  {"id": "Q4", "item": "证据留存：logs/ 原始输出、MANIFEST、check_package 不动点、clean-repro", "points": 5, "score": 5, "evidence": ["logs/", "MANIFEST.sha256", "package-report.json"]},
+  {"id": "Q5", "item": "如实披露（无 Docker/Harbor 实测、token 估算方法、自动化试做非外部 LLM）", "points": 5, "score": 5, "evidence": ["task/docs/repro.md", "records/tokens.md", "trial/TRIAL.md"]}
+ ],
+ "summary": {"criteria_yes": "6/6", "criteria_points": 72, "quality_points": 28, "total_points": 100, "verdict": "通过 (pass)"}
+}

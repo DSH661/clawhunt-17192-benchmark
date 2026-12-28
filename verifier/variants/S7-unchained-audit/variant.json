@@ -1,0 +1,18 @@
+{
+ "expect": "FAIL",
+ "base": "reference",
+ "description": "审计只写普通行：不计算哈希链、去掉数据库只追加触发器（行可被 UPDATE/DELETE 篡改）",
+ "must_fail": [
+  "U01",
+  "U02",
+  "U03"
+ ],
+ "replacements": [
+  {
+   "file": "apps/auditlog/migrations/0002_auditlog_entry_hash_auditlog_prev_hash_and_more.py",
+   "old": "        migrations.RunSQL(TRIGGER_SQL, TRIGGER_REVERSE_SQL),\n",
+   "new": ""
+  }
+ ],
+ "name": "S7-unchained-audit"
+}

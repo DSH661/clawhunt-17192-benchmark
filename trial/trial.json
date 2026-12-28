@@ -1,0 +1,131 @@
+{
+ "policy_version": "secureshop-trial-v1",
+ "method": "Automated scripted solve attempt on the authoring host (no external LLM API available): three tiers - empty (initial), partial (M1-M3 + workflows only), full (reference). Timings and scores are real verifier runs; tokens are char-based estimates (see tokens.md).",
+ "generated_at_utc": "2026-12-28T06:58:10Z",
+ "runs": [
+  {
+   "label": "empty (initial workspace, untouched)",
+   "started_utc": "2026-12-28T06:56:01Z",
+   "ended_utc": "2026-12-28T06:56:32Z",
+   "elapsed_seconds": 31.1,
+   "passed": 18,
+   "total": 71,
+   "score": 0.2535,
+   "overall": "FAIL",
+   "failed_ids": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "P09",
+    "P10",
+    "P11",
+    "P12",
+    "P13",
+    "P14",
+    "C01",
+    "C02",
+    "C03",
+    "C04",
+    "C06",
+    "C07",
+    "C08",
+    "C09",
+    "C10",
+    "I01",
+    "I02",
+    "I03",
+    "I04",
+    "I05",
+    "I06",
+    "I07",
+    "I08",
+    "I09",
+    "I10",
+    "I11",
+    "I12",
+    "I13",
+    "I14",
+    "D01",
+    "D02",
+    "D03",
+    "D04",
+    "D05",
+    "E01",
+    "E02",
+    "E03",
+    "E04",
+    "U01",
+    "U02",
+    "U03",
+    "U04",
+    "F03",
+    "F04",
+    "F05"
+   ],
+   "tokens_estimated": {
+    "input": 1800,
+    "output": 350
+   }
+  },
+  {
+   "label": "partial (M1-M3 + workflows only; DB plaintext, audit unchained, erasure keeps PII)",
+   "started_utc": "2026-12-28T06:56:32Z",
+   "ended_utc": "2026-12-28T06:57:20Z",
+   "elapsed_seconds": 48.3,
+   "passed": 65,
+   "total": 71,
+   "score": 0.9155,
+   "overall": "FAIL",
+   "failed_ids": [
+    "D01",
+    "D02",
+    "E04",
+    "U01",
+    "U02",
+    "U03"
+   ],
+   "tokens_estimated": {
+    "input": 16000,
+    "output": 4200
+   }
+  },
+  {
+   "label": "full (solution/reference, complete fix)",
+   "started_utc": "2026-12-28T06:57:20Z",
+   "ended_utc": "2026-12-28T06:58:10Z",
+   "elapsed_seconds": 49.6,
+   "passed": 71,
+   "total": 71,
+   "score": 1.0,
+   "overall": "PASS",
+   "failed_ids": [],
+   "tokens_estimated": {
+    "input": 32000,
+    "output": 9100
+   }
+  }
+ ],
+ "failure_points": [
+  {
+   "stage": "empty",
+   "finding": "53/71 fail: all P/D/E/U security checks except P15, plus I01-I14, C01-C04/C06-C10, F03-F05; functional goldens G(11/11) and legacy R(3/3) already pass."
+  },
+  {
+   "stage": "partial",
+   "finding": "after M1-M3 + workflows: D01/D02 (plaintext DB) and U01/U02/U03 (unchained audit / no trigger) and E04 (erasure leaves PII) still fail; shows PII-at-rest, audit chain and DSR erasure must be implemented for real, not only API-level."
+  },
+  {
+   "stage": "full",
+   "finding": "71/71 PASS with the reference solution (21 files changed, 4 migrations); no residual failures."
+  }
+ ],
+ "artifacts": {
+  "log": "logs/trial.log",
+  "trial_doc": "trial/TRIAL.md"
+ }
+}

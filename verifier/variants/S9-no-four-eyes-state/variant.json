@@ -1,0 +1,22 @@
+{
+ "expect": "FAIL",
+ "base": "reference",
+ "description": "退款审批去掉四眼原则与状态机（申请人可自批、未批准即可付款）",
+ "must_fail": [
+  "P07",
+  "P08"
+ ],
+ "replacements": [
+  {
+   "file": "apps/common/permissions.py",
+   "old": "    return bool(actor) and actor.role in (\"finance\", \"admin\") and refund.requested_by_id != actor.id",
+   "new": "    return bool(actor) and actor.role in (\"finance\", \"admin\")"
+  },
+  {
+   "file": "apps/shop/views.py",
+   "old": "            if r.status != \"approved\":\n                return Response({\"detail\": \"refund must be approved before payment\"}, status=409)\n",
+   "new": ""
+  }
+ ],
+ "name": "S9-no-four-eyes-state"
+}

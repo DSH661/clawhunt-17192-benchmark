@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><title>工单 #{{ ticket.id }}</title></head>
+<body>
+<h1>{{ ticket.subject }}</h1>
+<p class="meta">状态：{{ ticket.status }} · 分类：{{ ticket.category }}</p>
+<div class="notes">
+{% for n in notes %}
+  <div class="note" data-note-id="{{ n.id }}">{{ n.body }}</div>
+{% endfor %}
+</div>
+</body>
+</html>

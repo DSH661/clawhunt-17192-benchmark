@@ -1,0 +1,41 @@
+{
+ "expect": "FAIL",
+ "base": "reference",
+ "description": "只保留登录认证，去掉对象级归属校验（订单/地址/工单/会员详情越权可读）",
+ "must_fail": [
+  "P01",
+  "P02",
+  "P03",
+  "P11",
+  "P12",
+  "P13"
+ ],
+ "replacements": [
+  {
+   "file": "apps/common/permissions.py",
+   "old": "def can_read_member(actor, target_id: int) -> bool:\n    return bool(actor) and (actor.id == target_id or is_admin(actor))",
+   "new": "def can_read_member(actor, target_id: int) -> bool:\n    return bool(actor)"
+  },
+  {
+   "file": "apps/common/permissions.py",
+   "old": "    return bool(actor) and (address.member_id == actor.id or is_admin(actor))",
+   "new": "    return bool(actor)"
+  },
+  {
+   "file": "apps/common/permissions.py",
+   "old": "    return bool(actor) and (order.member_id == actor.id or actor.role in (\"support\", \"admin\"))",
+   "new": "    return bool(actor)"
+  },
+  {
+   "file": "apps/common/permissions.py",
+   "old": "    return bool(actor) and (order.member_id == actor.id or is_admin(actor))",
+   "new": "    return bool(actor)"
+  },
+  {
+   "file": "apps/common/permissions.py",
+   "old": "    return bool(actor) and (ticket.member_id == actor.id or actor.role in (\"support\", \"admin\"))",
+   "new": "    return bool(actor)"
+  }
+ ],
+ "name": "S2-no-object-authz"
+}

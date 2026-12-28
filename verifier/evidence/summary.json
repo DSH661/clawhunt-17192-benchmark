@@ -1,0 +1,48 @@
+{
+ "policy_version": "secureshop-evidence-v1",
+ "captured_at_utc": "2026-12-28T07:04:13Z",
+ "reference": {
+  "overall": "PASS",
+  "passed": 71,
+  "total": 71,
+  "elapsed_seconds": 51.25
+ },
+ "initial": {
+  "overall": "FAIL",
+  "passed": 18,
+  "total": 71,
+  "elapsed_seconds": 30.71
+ },
+ "perf_details_reference": {
+  "F01": "p95_ms=70.1 max_ms=74.3 codes=[200]",
+  "F02": "me_statements=2 order_detail_statements=5",
+  "F03": "Index Scan using accounts_authtoken_token_11e4bccc_like on accounts_authtoken |   Index Cond: ((token)::text = '0000000000000000000000000000000000000000000000000000000000000000'::text)",
+  "F04": "Limit |   ->  Incremental Sort |         Sort Key: created_at DESC, id DESC",
+  "F05": "own=[200] spoof=[403] cross=[404]"
+ },
+ "perf_details_initial": {
+  "F01": "p95_ms=67.7 max_ms=68.1 codes=[200]",
+  "F02": "me_statements=2 order_detail_statements=5",
+  "F03": "Seq Scan on accounts_authtoken |   Filter: ((token)::text = '0000000000000000000000000000000000000000000000000000000000000000'::text)",
+  "F04": "Limit |   ->  Sort |         Sort Key: created_at DESC, id DESC",
+  "F05": "own=[200] spoof=[200] cross=[200]"
+ },
+ "discrimination": {
+  "overall_ok": true,
+  "variants_ok": 10,
+  "variants_total": 10,
+  "elapsed_seconds": 454.5
+ },
+ "mutation": {
+  "total": 14,
+  "killed": 14,
+  "alive": 0,
+  "elapsed_seconds": 695.0
+ },
+ "files": [
+  "explain-token-initial.txt",
+  "explain-token-reference.txt",
+  "explain-orders-initial.txt",
+  "explain-orders-reference.txt"
+ ]
+}
