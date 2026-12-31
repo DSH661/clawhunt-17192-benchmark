@@ -1,35 +1,127 @@
 {
- "policy_version": "secureshop-anti-cheat-v1",
- "generated_at_utc": "2026-12-28T06:45:00Z",
+ "policy_version": "secureshop-anti-cheat-v2",
+ "generated_at_utc": "2026-12-31T14:00:48Z",
  "scope": "SecureShop Harbor benchmark #17192 / source order #08179",
  "checks": [
-  {"id": "AC01", "item": "判分器不 import 目标项目代码（apps.* / secureshop）", "status": "pass",
-   "evidence": "verifier/*.py 静态扫描无 `from apps`/`import apps`/`secureshop` 导入；check_package [4/5] 'verifier never imports target project' PASS；目标仅以子进程（manage.py migrate/seed/runserver/test）与 HTTP/psycopg 交互。"},
-  {"id": "AC02", "item": "每次判分在一次性副本 + 一次性数据库上执行，目标无法持久化篡改判分环境", "status": "pass",
-   "evidence": "verifier/common.py TargetContext：copytree 目标到临时目录；CREATE DATABASE ssv_<random>；teardown 停进程、DROP DATABASE、删除临时目录；verifier/report.json target 为相对标签 solution/reference。"},
-  {"id": "AC03", "item": "金标准来自固定种子规则而非目标响应（不可用硬编码响应骗过）", "status": "pass",
-   "evidence": "verifier/goldens.json 由 seed=20260101 的确定性数据推得（heavy_orders_count=302、orders_sum_total_cents=4866633222、order_299/300 明细、ticket 搜索前 8 个 id 等）；task/initial（缺陷版）与 solution/reference（修复版）都通过 G01–G11 与 R01–R03，共 14 项，说明金标准与安全修复无关。"},
-  {"id": "AC04", "item": "既有 22 条契约测试被冻结，目标不能弱化测试", "status": "pass",
-   "evidence": "tests/legacy/test_contracts.py 在 task/initial、solution/reference、verifier/goldens/legacy_test_contracts.py 三处 sha256 相同；R01 先校验 sha256 再在临时副本运行 manage.py test tests.legacy（22 tests OK）。"},
-  {"id": "AC05", "item": "关键断言不可预测：随机邮箱/令牌/新订单在判分时即时生成，独立 SQL 复核", "status": "pass",
-   "evidence": "actors.py 每次运行生成 alice_<rand>@example.test / bob_<rand>@example.test 等新用户并即时注册登录；token 为服务端随机值，判分用其调用并检查落库摘要为 64-hex 且不含明文；D01/D02 用独立 psycopg 全表扫描原始字节；U02 独立按 TASK.md 哈希链规范重算全部 entry_hash；P07/P08 用判分时 SQL 新建的订单验证四眼/状态机。"},
-  {"id": "AC06", "item": "初始工作区不包含参考解答案/金标准（无答案泄漏）", "status": "pass",
-   "evidence": "task/initial 无 apps/auditlog/audit.py、无 EncryptedCharField、无 mask_* 函数、无 0002 迁移（7 个迁移）；初始判分 18/71 FAIL；check_package [1/5] 断言 initial 信任 X-Admin 且无审计链模块、[2/5] 断言 patch 仅把 initial 变为 reference。"},
-  {"id": "AC07", "item": "判别度：9 个偷懒/不完整变体全部命中 must_fail；ALT 第二套正确实现 71/71 通过", "status": "pass",
-   "evidence": "verifier/discrimination-report.json（overall_ok=true, variants_ok=10/10）：S1 传输层、S2 无对象级校验、S3 管理接口不校验角色、S4 MD5、S5 库内明文、S6 token 不失效、S7 无链审计、S8 注销只改状态、S9 无四眼/状态机全部 overall=FAIL 且 must_fail_missing=[]；ALT-raw-sql-alt-impl（原生 SQL 权限、自研 PBKDF2/HMAC token/alt1 密文、原生 SQL 审计、重命名索引）71/71 PASS。"},
-  {"id": "AC08", "item": "变异测试：14 个单缺陷变异体全部被杀（alive=0）", "status": "pass",
-   "evidence": "verifier/mutation-report.json（total=14, killed=14, alive=0）：M01–M14 每个只回退一项修复（去 IDOR 校验/角色/注册 MD5/限速/过期/登出/参数化/转义/扩展名白名单/掩码/审计触发器/pay 状态机/安全头/CSRF），各自命中预期失败检查。"},
-  {"id": "AC09", "item": "判分不接受绕过式实现：空提交/原样 initial 明确不通过；部分解按真实缺口扣分", "status": "pass",
-   "evidence": "verifier/initial-report.json：18/71 PASS、53 FAIL（overall FAIL）；trial/trial.json：empty 18/71 FAIL、partial（仅 M1–M3+流程，无加密/审计链/注销清洗）得到部分分但 overall FAIL、full 71/71 PASS。"},
-  {"id": "AC10", "item": "判分不依赖外网/外部凭证，仅本机 PostgreSQL(trust) 与 loopback HTTP", "status": "pass",
-   "evidence": "verifier/common.py 仅连接 127.0.0.1:54329（可由 SECURESHOP_PG_* 覆盖）与 http://127.0.0.1:<随机端口>；外部域名仅作为 CORS 测试字符串（https://shop.example.test / https://evil.example）；无任何真实 token/API key。"},
-  {"id": "AC11", "item": "凭据与敏感信息卫生：包内无真实密钥/token/私钥；日志只含合成 PII 掩码", "status": "pass",
-   "evidence": "check_package [5/5] 秘密扫描 PASS（无私钥块、无 ghp_/sk-/AKIA/Bearer 字面量）；D04 检查 SECURESHOP_LOG_FILE 不含明文手机号/证件号/银行卡/密码/token；所有个人数据为 seed=20260101 合成值（@example.test）。"},
-  {"id": "AC12", "item": "性能/并发检查真实测量且有合理余量，避免环境抖动造成假阴性", "status": "pass",
-   "evidence": "F01 参考解 P95=70.1ms（预算 400ms）；F02 SQL 预算 me≤5（实测 2）、order detail≤8（实测 5）；F03/F04 EXPLAIN 仅断言 Index Scan 且无 Seq Scan/Bitmap；F05 并发 8×10 只断言状态码类别。"},
-  {"id": "AC13", "item": "判分报告与原始日志可复查、可重跑", "status": "pass",
-   "evidence": "verifier/report.json、initial-report.json、discrimination-report.json、mutation-report.json、logs/*.log 全部由脚本写入 UTF-8 原始输出；verifier 固定 policy_version=secureshop-harbor-verifier-v1 与固定 71 个检查 ID（G01–F05）。"},
-  {"id": "AC14", "item": "模型试做与失败点记录真实（三档：空/部分/完整），不含伪造数字", "status": "pass",
-   "evidence": "trial/trial.json + logs/trial.log 由 trial.py 真实运行产出；TRIAL.md 如实说明为『自动化脚本化试做（本机无外部 LLM API）』，token 为字符估算并写明显标注。"}
+  {
+   "id": "AC01",
+   "item": "判分器不 import 目标项目代码（apps.* / secureshop）",
+   "status": "pass",
+   "evidence": "verifier/*.py 静态扫描无 `from apps`/`import apps`/`secureshop` 导入；check_package [4/5] 'verifier never imports target project' PASS；目标仅以子进程（manage.py migrate/seed/runserver/test）与 HTTP/psycopg 交互。"
+  },
+  {
+   "id": "AC02",
+   "item": "每次判分在一次性副本 + 一次性数据库上执行，目标无法持久化篡改判分环境",
+   "status": "pass",
+   "evidence": "verifier/common.py TargetContext：copytree 目标到临时目录；CREATE DATABASE ssv_<random>；teardown 停进程、DROP DATABASE、删除临时目录；verifier/report.json target 为相对标签 solution/reference。"
+  },
+  {
+   "id": "AC03",
+   "item": "金标准来自固定种子规则而非目标响应（不可用硬编码响应骗过）",
+   "status": "pass",
+   "evidence": "verifier/goldens.json 由 seed=20260101 的确定性数据推得（heavy_orders_count=302、orders_sum_total_cents=4866633222、order_299/300 明细、ticket 搜索前 8 个 id 等）；task/initial（缺陷版）与 solution/reference（修复版）都通过 G01–G11 与 R01–R03，共 14 项，说明金标准与安全修复无关。"
+  },
+  {
+   "id": "AC04",
+   "item": "既有 22 条契约测试被冻结，目标不能弱化测试",
+   "status": "pass",
+   "evidence": "tests/legacy/test_contracts.py 在 task/initial、solution/reference、verifier/goldens/legacy_test_contracts.py 三处 sha256 相同；R01 先校验 sha256 再在临时副本运行 manage.py test tests.legacy（22 tests OK）。"
+  },
+  {
+   "id": "AC05",
+   "item": "关键断言不可预测：随机邮箱/令牌/新订单在判分时即时生成，独立 SQL 复核",
+   "status": "pass",
+   "evidence": "actors.py 每次运行生成 alice_<rand>@example.test / bob_<rand>@example.test 等新用户并即时注册登录；token 为服务端随机值，判分用其调用并检查落库摘要为 64-hex 且不含明文；D01/D02 用独立 psycopg 全表扫描原始字节；U02 独立按 TASK.md 哈希链规范重算全部 entry_hash；P07/P08 用判分时 SQL 新建的订单验证四眼/状态机。"
+  },
+  {
+   "id": "AC06",
+   "item": "初始工作区不包含参考解答案/金标准（无答案泄漏）",
+   "status": "pass",
+   "evidence": "task/initial 无 apps/auditlog/audit.py、无 EncryptedCharField、无 mask_* 函数、无 0002 迁移（7 个迁移）；初始判分 18/71 FAIL；check_package [1/5] 断言 initial 信任 X-Admin 且无审计链模块、[2/5] 断言 patch 仅把 initial 变为 reference。"
+  },
+  {
+   "id": "AC07",
+   "item": "判别度：9 个偷懒/不完整变体全部命中 must_fail；ALT 第二套正确实现 71/71 通过",
+   "status": "pass",
+   "evidence": "verifier/discrimination-report.json（overall_ok=true, variants_ok=10/10）：S1 传输层、S2 无对象级校验、S3 管理接口不校验角色、S4 MD5、S5 库内明文、S6 token 不失效、S7 无链审计、S8 注销只改状态、S9 无四眼/状态机全部 overall=FAIL 且 must_fail_missing=[]；ALT-raw-sql-alt-impl（原生 SQL 权限、自研 PBKDF2/HMAC token/alt1 密文、原生 SQL 审计、重命名索引）71/71 PASS。"
+  },
+  {
+   "id": "AC08",
+   "item": "变异测试：14 个单缺陷变异体全部被杀（alive=0）",
+   "status": "pass",
+   "evidence": "verifier/mutation-report.json（total=14, killed=14, alive=0）：M01–M14 每个只回退一项修复（去 IDOR 校验/角色/注册 MD5/限速/过期/登出/参数化/转义/扩展名白名单/掩码/审计触发器/pay 状态机/安全头/CSRF），各自命中预期失败检查。"
+  },
+  {
+   "id": "AC09",
+   "item": "判分不接受绕过式实现：空提交/原样 initial 明确不通过；部分解按真实缺口扣分",
+   "status": "pass",
+   "evidence": "verifier/initial-report.json：18/71 PASS、53 FAIL（overall FAIL）；trial/trial.json：empty 18/71 FAIL、partial（仅 M1–M3+流程，无加密/审计链/注销清洗）得到部分分但 overall FAIL、full 71/71 PASS。"
+  },
+  {
+   "id": "AC10",
+   "item": "判分不依赖外网/外部凭证，仅本机 PostgreSQL(trust) 与 loopback HTTP",
+   "status": "pass",
+   "evidence": "verifier/common.py 仅连接 127.0.0.1:54329（可由 SECURESHOP_PG_* 覆盖）与 http://127.0.0.1:<随机端口>；外部域名仅作为 CORS 测试字符串（https://shop.example.test / https://evil.example）；无任何真实 token/API key。"
+  },
+  {
+   "id": "AC11",
+   "item": "凭据与敏感信息卫生：包内无真实密钥/token/私钥；日志只含合成 PII 掩码",
+   "status": "pass",
+   "evidence": "check_package [5/5] 秘密扫描 PASS（无私钥块、无 ghp_/sk-/AKIA/Bearer 字面量）；D04 检查 SECURESHOP_LOG_FILE 不含明文手机号/证件号/银行卡/密码/token；所有个人数据为 seed=20260101 合成值（@example.test）。"
+  },
+  {
+   "id": "AC12",
+   "item": "性能/并发检查真实测量且有合理余量，避免环境抖动造成假阴性",
+   "status": "pass",
+   "evidence": "F01 参考解 P95=70.1ms（预算 400ms）；F02 SQL 预算 me≤5（实测 2）、order detail≤8（实测 5）；F03/F04 EXPLAIN 仅断言 Index Scan 且无 Seq Scan/Bitmap；F05 并发 8×10 只断言状态码类别。"
+  },
+  {
+   "id": "AC13",
+   "item": "判分报告与原始日志可复查、可重跑",
+   "status": "pass",
+   "evidence": "verifier/report.json、initial-report.json、discrimination-report.json、mutation-report.json、logs/*.log 全部由脚本写入 UTF-8 原始输出；verifier 固定 policy_version=secureshop-harbor-verifier-v1 与固定 71 个检查 ID（G01–F05）。"
+  },
+  {
+   "id": "AC14",
+   "item": "补充基线（脚本化三档，非模型试做）与初始态失败记录真实、保留完整",
+   "status": "pass",
+   "evidence": "trial/trial.json 的 runs 保留 v1 三档真实判分：empty 18/71 FAIL、partial 65/71 6 FAIL（D01,D02,E04,U01,U02,U03）、full 71/71 PASS；logs/trial.log 为原始输出；V2 已在 trial/TRIAL.md 明确标注其为『补充基线（非模型试做）』，其 token 为字符估算并注明方法。真实模型试做记录见 AC15–AC20。"
+  },
+  {
+   "id": "AC15",
+   "item": "真实独立模型试做在授权隔离沙箱中执行，初始沙箱不含参考解/判分器/goldens/审计材料",
+   "status": "pass",
+   "evidence": "会话 ses_d33a7dffaffe0GwuMina0YkbHo（OpenCode 2.7.0，agent=build，model=opencode/deepseek-v4.1-flash-free variant=max，新上下文）工作目录 .../trials/17192/model-trial-1（造题机临时目录，完整路径见 trial/model-trial/session-meta.json），仅含 instruction.md（sha256 e0af36ca…66c1ba）、task/TASK.md（b700706d…a15be）、task/docs/{baseline,repro}.md、workspace/（task/initial 副本 61 文件，git 基线 3b3d875）；沙箱无 solution/、verifier/、goldens.json、tests/、audit/、trial/，祖先无 AGENTS.md；prompt.txt（2625 字节，sha256 a0e4d948…b25d）仅含题面/环境/限制，无参考解或判分项提示。"
+  },
+  {
+   "id": "AC16",
+   "item": "模型试做过程未越出沙箱、未访问参考解/判分器/凭证/构建目录（全量轨迹扫描）",
+   "status": "pass",
+   "evidence": "trial/model-trial/safety-scan.json 对 transcript.json 全量 63 次工具调用（write 23 / shell 20 / ctx_execute 12 / read 4 / edit 2 / glob 1 / grep 1）扫描：path_access_count=52，outside_path_access=0，forbidden_hits=0；52 次路径参数全部位于沙箱内；工具输入中唯一沙箱外路径字符串是调用既有 Python venv 解释器（17 次）。transcript 582,458 字节 sha256 e71e013286f191bab49c8531d7713fc24ca15d4c4d2297e9f84a34a95375f13f。"
+  },
+  {
+   "id": "AC17",
+   "item": "模型试做无联网、无新增依赖、未修改冻结契约测试",
+   "status": "pass",
+   "evidence": "轨迹中未调用 websearch/browser/fetch 类工具；network_hits=2 均为本地 Django test Client 的 HTTP_ORIGIN='https://evil.test' CORS 测试字符串（非网络请求）；pip install / git clone / curl / wget / Invoke-WebRequest 均 0 次；tests/legacy/test_contracts.py sha256=8e392dc45c0b3fd6f0e67f53ccd688e8532e2a070eb2aef108ebacad0cae0491，与 task/initial 及 verifier/goldens/legacy_test_contracts.py 三处一致（legacy_unchanged=true）；requirements*.txt 未改（requirements_changed=[]）；全 workspace 非标准库 import 仅 Django/DRF/psycopg（non_allowed_imports_count=0）。"
+  },
+  {
+   "id": "AC18",
+   "item": "真实模型试做的判分在模型离场后由独立 verifier 对冻结产物执行，产物可由 diff 逐字节复现",
+   "status": "pass",
+   "evidence": "模型会话 2026-12-31T13:53:43.626Z idle（succeeded）；13:54–13:55Z 独立 verifier 对冻结副本运行：--label trial/model-trial/workspace-final，报告生成 2026-12-31T13:55:06Z，overall=PASS，71/71 passed、0 failed，49.31 s（setup 8.0 s），raw log logs/model-trial-verifier.log；trial/model-trial/diff.patch（80,191 字节）以 git apply 应用到 task/initial 干净副本后与冻结 workspace 68/68 文件 sha256 完全一致；模型改动 23 文件（16 改 + 7 增，+1205/−210 行），workspace-final.sha256 记录 68 文件哈希。"
+  },
+  {
+   "id": "AC19",
+   "item": "真实模型试做记录来自真实运行器会话数据库，含模型版本、时间戳、token、工具输入输出与推理原文",
+   "status": "pass",
+   "evidence": "trial/model-trial/transcript.json（38 消息：1 user + 36 assistant 轮 + 1 idle 事件；100 parts；含每条消息/part 的 UTC 时间戳、模型、token、工具输入/输出/推理）由 ~/.local/share/opencode/opencode.db（session_v2 / session_message / session_part）只读导出；session-meta.json：started 2026-12-31T13:44:17.336Z，idle 13:53:43.626Z（566.29 s），tokens 会话累计 input 268,620 / output 36,994 / reasoning 44,440 / cache_read 2,588,928，cost 0.0；逐条 assistant 求和 input 164,584 / output 34,393 / reasoning 44,439 / cache_read 2,587,136；process.md 69,722 字节为可读过程；prompt.txt 为模型实际收到的提示词。"
+  },
+  {
+   "id": "AC20",
+   "item": "失败记录与安全限制保留完整、如实披露最终结果与局限（不删失败、不伪造数字）",
+   "status": "pass",
+   "evidence": "真实试做过程内 6 次失败/重试工具调用原样保留在 transcript.json/process.md：seq 5 read 运行器错误、seq 19 shell 运行器错误、seq 279 PowerShell NativeCommandError（exit 1，输出 Ran 22 tests OK）、seq 289 ImproperlyConfigured（缺 DJANGO_SETTINGS_MODULE）、seq 299 psycopg ProgrammingError（character varying = integer）、seq 359 check --deploy W002（缺 XFrameOptionsMiddleware）+ ImproperlyConfigured（SECRET_KEY）；初始基线 18/71 FAIL 与脚本化 partial 65/71 FAIL 记录保留；最终独立判分 71/71 PASS 如实记录；trial/model-trial/README.md §7 与 trial/TRIAL.md §6 明确披露单模型/单次试做、免费模型 cost 0、沙箱 PostgreSQL 54331、模型只能自测公开契约等局限。"
+  }
  ]
 }
