@@ -1,0 +1,192 @@
+{
+ "baseline": "task/initial (package v1, 61 files)",
+ "final_file_count": 68,
+ "changed_count": 23,
+ "changed": [
+  {
+   "path": "apps/accounts/migrations/0002_security.py",
+   "status": "added",
+   "sha256_final": "b4262e32533fd5ef887eb8983db02ecf1885b015e5c59b09667414469f3c4ad2",
+   "sha256_initial": null,
+   "added": 61,
+   "deleted": 0
+  },
+  {
+   "path": "apps/accounts/models.py",
+   "status": "modified",
+   "sha256_final": "0f36eef3f52c6d9dcaa1d6a1db585e155bb4b0e2661b2f4f11343897a3b6dd07",
+   "sha256_initial": "f63dec49b26266e3beac09bd1fdcbc1604671d2efeb0147b5115f435cc37f64e",
+   "added": 22,
+   "deleted": 4
+  },
+  {
+   "path": "apps/accounts/views.py",
+   "status": "modified",
+   "sha256_final": "d2e4243bfe30896d3e0284bf0c707bb0d041fb9fed6d6cadaa3e7b464da02f22",
+   "sha256_initial": "f00dbcd3b1066793951050683caf062ff72c567a125d0e1abde953c008e54691",
+   "added": 266,
+   "deleted": 35
+  },
+  {
+   "path": "apps/auditlog/audit.py",
+   "status": "added",
+   "sha256_final": "c0b3caabe695ba2f149541d2820ee48d2082ce8f1ea42e08495d4868c14601d6",
+   "sha256_initial": null,
+   "added": 81,
+   "deleted": 0
+  },
+  {
+   "path": "apps/auditlog/migrations/0002_security.py",
+   "status": "added",
+   "sha256_final": "8ef8e4d851b99caaafd1642515be902ab591e0a88e7b13c3173475c17d38d58b",
+   "sha256_initial": null,
+   "added": 42,
+   "deleted": 0
+  },
+  {
+   "path": "apps/auditlog/models.py",
+   "status": "modified",
+   "sha256_final": "e0543202625685a97db9ea53a08c94fb5c4a6dd66bc845f1c5c7a2018363b7b3",
+   "sha256_initial": "9080884f7df2118c13d4d837f277b91fd24d493041bdcb88a84c5e66983d0cc7",
+   "added": 2,
+   "deleted": 0
+  },
+  {
+   "path": "apps/auditlog/views.py",
+   "status": "modified",
+   "sha256_final": "42a385c81544ec73d3063d86197cfc95d45f414867d55c3a74cc7288ad20c37e",
+   "sha256_initial": "dbddb0a7f731cce65b46e7500fb6a0d41b662c0ab00fa91c8e3408b3d4bf5f17",
+   "added": 23,
+   "deleted": 23
+  },
+  {
+   "path": "apps/common/auth.py",
+   "status": "modified",
+   "sha256_final": "a29443dc8c329dd57f319cfaee4b25568094e891329d6204655fea28164be308",
+   "sha256_initial": "10456299b48db53b58c1ed2b7731dcfb44c7d07215b2e940723c02681b6845f4",
+   "added": 9,
+   "deleted": 2
+  },
+  {
+   "path": "apps/common/crypto.py",
+   "status": "modified",
+   "sha256_final": "6522ef3a96861b9c84b09f0d55a12a0afceda36ea8db2692bf8de49e4430d2b7",
+   "sha256_initial": "d4ec9900a8d67aa21572317fe3c2bf9fa923a63c8e32b47bf3f24de90e9c5e40",
+   "added": 142,
+   "deleted": 13
+  },
+  {
+   "path": "apps/common/fields.py",
+   "status": "added",
+   "sha256_final": "3aa8a4d94fe6df00e14113970bd0f88730aaa6f7e8e4058c53b694859d4479ed",
+   "sha256_initial": null,
+   "added": 54,
+   "deleted": 0
+  },
+  {
+   "path": "apps/common/middleware.py",
+   "status": "modified",
+   "sha256_final": "2e9bf975930a8652743d627b7661bf5fa9df1264f9cbb310d6922dda48fc1854",
+   "sha256_initial": "ceddb0a6a8cb019171d67d7333148ba0b3d04d2632dbbba5eeaa0e4687f965eb",
+   "added": 56,
+   "deleted": 20
+  },
+  {
+   "path": "apps/common/permissions.py",
+   "status": "modified",
+   "sha256_final": "23b6cc95ca9b9f1520a3b515de205c56bf47392b7ec2247092e5b2600cb71c58",
+   "sha256_initial": "1a10a183c1deb2fb9f8e73f28dccfcc10569cd59f1bc5e9ee0eaf8a4156ff425",
+   "added": 25,
+   "deleted": 8
+  },
+  {
+   "path": "apps/common/redact.py",
+   "status": "added",
+   "sha256_final": "619914f06644e94e039657f71f4f5bf65f466c9ae301543ed3925d8a2a065112",
+   "sha256_initial": null,
+   "added": 43,
+   "deleted": 0
+  },
+  {
+   "path": "apps/ops/views.py",
+   "status": "modified",
+   "sha256_final": "300eb9a2095ffc1b9dd69ab013e462dce136e2ec939b8685dba707cfb001d184",
+   "sha256_initial": "1694c7e8447121b07a327dbc43cef61dcce70e74ee4230b95a3bda63489f3a35",
+   "added": 10,
+   "deleted": 2
+  },
+  {
+   "path": "apps/shop/migrations/0002_security.py",
+   "status": "added",
+   "sha256_final": "b6546f066b8bca246f639088799c8e8d2dc85d3c310ea1e2ab5c7d00b3441c4d",
+   "sha256_initial": null,
+   "added": 22,
+   "deleted": 0
+  },
+  {
+   "path": "apps/shop/models.py",
+   "status": "modified",
+   "sha256_final": "fd2b1d9f508b8e5c410a1a6230bb23723d75a9354670e95b0ce470ff3bed0abd",
+   "sha256_initial": "e68c92ed32932ecab41a753d878ec1b0868fdafbd7d7c848f7d4ec4df24bb1ed",
+   "added": 6,
+   "deleted": 1
+  },
+  {
+   "path": "apps/shop/views.py",
+   "status": "modified",
+   "sha256_final": "f07c79942c93100239238fbd409a73bc97ff4d09efd21e4a1aaa0cf08f8b2ed8",
+   "sha256_initial": "81e6107d6af563eec90cd7e47cecdd4fa7c512952c1dfe8b26482ce31033ee03",
+   "added": 155,
+   "deleted": 47
+  },
+  {
+   "path": "apps/support/migrations/0002_security.py",
+   "status": "added",
+   "sha256_final": "812227ada3cc54569d76dc43b3ceedf1fa95f1850540198464954d54ad0b0196",
+   "sha256_initial": null,
+   "added": 18,
+   "deleted": 0
+  },
+  {
+   "path": "apps/support/models.py",
+   "status": "modified",
+   "sha256_final": "2527810d9ca9758e4dc3a0f51f5b64a5683706a526fdda22b21d690570b50c31",
+   "sha256_initial": "2ad45a90858124b45f14824aec3baf823b6fb20b96cdf264dc90b7e96e70979d",
+   "added": 3,
+   "deleted": 1
+  },
+  {
+   "path": "apps/support/views.py",
+   "status": "modified",
+   "sha256_final": "a85aa593c07cd3693471f6d0161c6a1676266b5abaef3bb72af6ca2daab92b10",
+   "sha256_initial": "2b233d961956b9132ed7e541f95c747583fc7c3e71575f1c79c816bc8405faab",
+   "added": 125,
+   "deleted": 39
+  },
+  {
+   "path": "secureshop/settings.py",
+   "status": "modified",
+   "sha256_final": "a2527dc591c487f96b80ff011ec833b4126ff2a1d5a7aff32076aaaf94d883a1",
+   "sha256_initial": "9036a9ffd8391e2bdf4c4e4565c50b0ebb65952374906a1314fc19ddcdbd94a2",
+   "added": 36,
+   "deleted": 14
+  },
+  {
+   "path": "secureshop/urls.py",
+   "status": "modified",
+   "sha256_final": "4e4a7fda8476e120b1faedadeba8b3672b175f621af5d643635e67bc8aafcf93",
+   "sha256_initial": "b1d11b962df2e259a2d29a123b8f727672949da5a45aa30f7164e8f4cfed482f",
+   "added": 3,
+   "deleted": 0
+  },
+  {
+   "path": "templates/tickets/detail.html",
+   "status": "modified",
+   "sha256_final": "c433de3a03edf724ba3ea97f22bf3e4747f147a2508297866b132eb60876aa44",
+   "sha256_initial": "122f6205f9b0bc2653f7cb56d3cbf72c95ff76195af55e97bad4d9df70918722",
+   "added": 1,
+   "deleted": 1
+  }
+ ],
+ "unchanged_count": 45
+}
