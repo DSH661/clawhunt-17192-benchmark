@@ -1,6 +1,6 @@
 {
- "policy_version": "secureshop-timeline-v1",
- "generated_at_utc": "2026-12-28T07:08:19Z",
+ "policy_version": "secureshop-timeline-v2",
+ "generated_at_utc": "2026-12-31T14:01:53Z",
  "timezone": "UTC",
  "wait_seconds_definition": "判分器内部真实等待：C04/C05 登录锁定窗口 3.3s + C06 token TTL 2.5s = 5.8s/次 verifier 运行（每变体/变异体/试做同）；pg.lock 串行等待实测 0s（无争用，仅排队）",
  "source": "verifier/discrimination/mutation/trial JSON 的 generated_at_utc/elapsed_seconds、logs/clean-repro.log 的 UTC 时间戳、工件 mtime",
@@ -100,10 +100,26 @@
    "elapsed_seconds": 136.7,
    "wait_seconds": 0.0,
    "notes": "clean copy manifest ok → 补丁应用 → 22 tests → initial 18/71 FAIL → reference 71/71 PASS（90.3s）→ 记录/打包自检不动点"
+  },
+  {
+   "stage": "S11 V2 真实独立模型试做（rework 第 1 轮；OpenCode 会话 ses_d33a7dffaffe0GwuMina0YkbHo）",
+   "start_utc": "2026-12-31T13:44:17.336Z",
+   "end_utc": "2026-12-31T13:53:43.626Z",
+   "elapsed_seconds": 566.29,
+   "wait_seconds": 0.0,
+   "notes": "opencode/deepseek-v4.1-flash-free variant=max，agent=build；38 消息/100 parts/63 次工具调用；修改 23 文件（16 改+7 增，+1205/-210 行）；6 次试做内失败调用保留；沙箱 PG 54331 隔离；无联网/无新依赖/遗留测试未改；证据 trial/model-trial/"
+  },
+  {
+   "stage": "S12 V2 模型试做独立判分（模型 idle 后；冻结最终 workspace 副本）",
+   "start_utc": "2026-12-31T13:54:17Z",
+   "end_utc": "2026-12-31T13:55:06Z",
+   "elapsed_seconds": 49.31,
+   "wait_seconds": 5.8,
+   "notes": "官方 verifier/run_verifier.py --label trial/model-trial/workspace-final：71/71 PASS，0 failed（49.31 s，setup 8.0 s，报告 2026-12-31T13:55:06Z）；wait_seconds=verifier 内部锁定 3.3s + TTL 2.5s；start 由报告时刻减 elapsed 推得；原始输出 logs/model-trial-verifier.log"
   }
  ],
  "totals": {
-  "elapsed_seconds": 3531.3,
-  "wait_seconds": 214.6
+  "elapsed_seconds": 4014.9,
+  "wait_seconds": 220.4
  }
 }
