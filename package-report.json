@@ -434,7 +434,7 @@
    "part": "verification",
    "item": "raw log present & non-empty: logs/check_package.log",
    "ok": true,
-   "detail": "665 bytes"
+   "detail": "659 bytes"
   },
   {
    "part": "verification",
