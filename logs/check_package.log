@@ -4,4 +4,4 @@
 [4/5 harbor] task.toml/instruction/environment/solve/test、里程碑+检查点、时间戳/等待/token、试做、反作弊审计: 28/28 checks OK
 [5/5 provenance] LICENSE(MIT+AI)、SOURCES、THIRD-PARTY、UNIQUENESS、rubric、README、敏感信息扫描: 11/11 checks OK
 5/5 parts present (118/118 checks passed)
-manifest: ok (222 files, 0 missing, 0 extra, 0 mismatched)
+manifest: ok (235 files, 0 missing, 0 extra, 0 mismatched)
