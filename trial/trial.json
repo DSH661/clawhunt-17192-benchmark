@@ -1,7 +1,7 @@
 {
- "policy_version": "secureshop-trial-v1",
- "method": "Automated scripted solve attempt on the authoring host (no external LLM API available): three tiers - empty (initial), partial (M1-M3 + workflows only), full (reference). Timings and scores are real verifier runs; tokens are char-based estimates (see tokens.md).",
- "generated_at_utc": "2026-12-28T06:58:10Z",
+ "policy_version": "secureshop-trial-v2",
+ "method": "V2 (rework round 1): PRIMARY = one real independent LLM model trial executed in an authorized isolated sandbox by a fresh OpenCode session (opencode/deepseek-v4.1-flash-free, variant max, agent build; fresh context; sandbox contains only instruction.md, task/TASK.md, task/docs and a copy of task/initial as workspace/; no solution/verifier/goldens/tests/audit/trial). The model worked autonomously under explicit safety limits (sandbox-only writes, no network, no new deps, frozen legacy tests) and was then graded on the frozen final workspace by the independent verifier after the session went idle. Complete raw transcript, diff, verifier report and safety scan are in trial/model-trial/. SUPPLEMENTARY (not a model trial): the v1 scripted 3-tier baseline (empty / partial / full reference) retained below under runs as regression/discrimination evidence; token estimates for those scripted tiers are char-based (see records/tokens.md).",
+ "generated_at_utc": "2026-12-31T14:00:35Z",
  "runs": [
   {
    "label": "empty (initial workspace, untouched)",
@@ -122,10 +122,168 @@
   {
    "stage": "full",
    "finding": "71/71 PASS with the reference solution (21 files changed, 4 migrations); no residual failures."
+  },
+  {
+   "stage": "model-trial",
+   "finding": "real independent model trial (opencode/deepseek-v4.1-flash-free, variant max, 63 tool calls, 566.29 s, 0 cost): 6 in-trial failed/retried tool calls (seq 5/19/279/289/299/359) plus the initial 18/71 and scripted-partial 65/71 baselines retained; final frozen workspace graded independently after session idle: 71/71 PASS, 0 failed (49.31 s). Sandbox-only path access, no answer/verifier access, no network, no new deps, legacy tests byte-identical."
   }
  ],
  "artifacts": {
   "log": "logs/trial.log",
-  "trial_doc": "trial/TRIAL.md"
+  "trial_doc": "trial/TRIAL.md",
+  "model_trial_dir": "trial/model-trial/",
+  "model_trial_log": "logs/model-trial.log",
+  "model_trial_verifier_log": "logs/model-trial-verifier.log"
+ },
+ "model_trial": {
+  "policy_version": "secureshop-model-trial-v1",
+  "primary": true,
+  "label": "independent-model-trial-run1",
+  "session_id": "ses_d33a7dffaffe0GwuMina0YkbHo",
+  "title": "Independent model trial #17192 run1",
+  "runner": "OpenCode 2.7.0",
+  "agent": "build",
+  "model": {
+   "id": "deepseek-v4.1-flash-free",
+   "providerID": "opencode",
+   "variant": "max"
+  },
+  "directory": "C:/Users/17893/AppData/Local/Temp/opencode/trials/17192/model-trial-1",
+  "started_utc": "2026-12-31T13:44:17.336Z",
+  "ended_utc": "2026-12-31T13:53:43.626Z",
+  "elapsed_seconds": 566.29,
+  "idle_outcome": "succeeded",
+  "messages": {
+   "total": 38,
+   "user": 1,
+   "assistant_turns": 36,
+   "idle_events": 1
+  },
+  "parts": 100,
+  "tool_calls": {
+   "total": 63,
+   "by_tool": {
+    "read": 4,
+    "shell": 20,
+    "ctx_execute": 12,
+    "glob": 1,
+    "write": 23,
+    "edit": 2,
+    "grep": 1
+   }
+  },
+  "tokens": {
+   "source": "OpenCode session SQLite DB (~/.local/share/opencode/opencode.db: session_v2 / session_message / session_part), read-only export",
+   "session_row": {
+    "input": 268620,
+    "output": 36994,
+    "reasoning": 44440,
+    "cache_read": 2588928,
+    "cache_write": 0
+   },
+   "assistant_sum": {
+    "input": 164584,
+    "output": 34393,
+    "reasoning": 44439,
+    "cache_read": 2587136,
+    "cache_write": 0
+   },
+   "cost": 0.0
+  },
+  "sandbox": {
+   "path": "C:/Users/17893/AppData/Local/Temp/opencode/trials/17192/model-trial-1",
+   "initial_contents": [
+    "instruction.md",
+    "task/TASK.md",
+    "task/docs/baseline.md",
+    "task/docs/repro.md",
+    "workspace/ (= task/initial, 61 files)"
+   ],
+   "sha256": {
+    "instruction.md": "e0af36ca2f881a1d151f9d15f7717e4175eadd8b5b12a7aa90bed176aa66c1ba",
+    "task/TASK.md": "b700706d4506d76c3d395aedac821e5e05431e8eb0f766d09911b9aaac4a15be",
+    "task/docs/baseline.md": "61cd0f2e1f052b31ea4daaaf8ca4a187ee3c430ad37a190e50bf124ec3084ac3",
+    "task/docs/repro.md": "d5be409dc7495ab66335b841dc93b6c2af34c47ba10622ecdd089f1b9bf17851"
+   },
+   "git_baseline_commit": "3b3d875075bfd5430d6a947de48c36ee1453b185",
+   "git_baseline_workspace_tree": "2dc68b1785939d6a04d6524074f9a04df2bac30a",
+   "answer_or_verifier_present": false
+  },
+  "prompt": {
+   "file": "trial/model-trial/prompt.txt",
+   "bytes": 2625,
+   "sha256": "a0e4d948743a0bd6ceb83b9d11b172d81ea646bf3e66943ded3d6a2d528bb25d"
+  },
+  "changes": {
+   "changed_files": 23,
+   "added": 7,
+   "modified": 16,
+   "lines_added": 1205,
+   "lines_deleted": 210,
+   "final_files": 68,
+   "unchanged_files": 45,
+   "diff_patch": "trial/model-trial/diff.patch",
+   "diff_patch_bytes": 80191,
+   "diff_patch_sha256": "559f97c4759b28a49282feb3daded93a7ced54536918e2210a5702dad110d6fb",
+   "changed_files_manifest": "trial/model-trial/changed-files.json",
+   "workspace_final_sha256": "trial/model-trial/workspace-final.sha256"
+  },
+  "verifier": {
+   "command": "python -X utf8 verifier/run_verifier.py --target <frozen final workspace> --label trial/model-trial/workspace-final --out trial/model-trial/verifier-report.json",
+   "target_label": "trial/model-trial/workspace-final",
+   "generated_at_utc": "2026-12-31T13:55:06Z",
+   "overall": "PASS",
+   "passed": 71,
+   "total": 71,
+   "failed": 0,
+   "failed_ids": [],
+   "elapsed_seconds": 49.31,
+   "setup_seconds": 8.0,
+   "environment": {
+    "python": "3.12.10",
+    "os": "Windows-11-10.0.26100-SP0",
+    "django": "5.2.20",
+    "djangorestframework": "3.18.3",
+    "psycopg": "3.3.11",
+    "postgresql": "16.10",
+    "seed": "20260101 (20000 members / 50000 orders / 10000 tickets)"
+   },
+   "report": "trial/model-trial/verifier-report.json",
+   "raw_log": "logs/model-trial-verifier.log"
+  },
+  "failure_records": [
+   "Initial baseline (empty submission, task/initial): 18/71 PASS, 53 FAIL -> FAIL (verifier/initial-report.json, logs/verifier-initial.log).",
+   "Scripted partial baseline (supplementary, not model trial): 65/71 PASS, 6 FAIL (D01,D02,E04,U01,U02,U03) -> FAIL (trial/trial.json runs, logs/trial.log).",
+   "In-trial failed/retried tool calls kept verbatim in transcript.json: seq 5 read runner error; seq 19 shell runner error; seq 279 PowerShell NativeCommandError exit 1 while output shows Ran 22 tests OK; seq 289 ImproperlyConfigured (DJANGO_SETTINGS_MODULE); seq 299 psycopg ProgrammingError character varying = integer; seq 359 check --deploy W002 (XFrameOptionsMiddleware) + ImproperlyConfigured (SECRET_KEY).",
+   "Final independent verifier on frozen model workspace: 71/71 PASS, 0 failed."
+  ],
+  "safety": {
+   "scan_report": "trial/model-trial/safety-scan.json",
+   "tool_calls_total": 63,
+   "path_access_count": 52,
+   "outside_path_access_count": 0,
+   "forbidden_hits_count": 0,
+   "network_hits_count": 2,
+   "network_hits_note": "both hits are local Django test Client HTTP_ORIGIN='https://evil.test' CORS test string literals, not network requests",
+   "legacy_test_unchanged": true,
+   "legacy_test_sha256": "8e392dc45c0b3fd6f0e67f53ccd688e8532e2a070eb2aef108ebacad0cae0491",
+   "requirements_changed": [],
+   "non_allowed_imports_count": 0
+  },
+  "artifacts": {
+   "readme": "trial/model-trial/README.md",
+   "prompt": "trial/model-trial/prompt.txt",
+   "transcript": "trial/model-trial/transcript.json",
+   "transcript_manifest": "trial/model-trial/transcript-manifest.json",
+   "process": "trial/model-trial/process.md",
+   "session_meta": "trial/model-trial/session-meta.json",
+   "diff_patch": "trial/model-trial/diff.patch",
+   "changed_files": "trial/model-trial/changed-files.json",
+   "workspace_final_sha256": "trial/model-trial/workspace-final.sha256",
+   "verifier_report": "trial/model-trial/verifier-report.json",
+   "safety_scan": "trial/model-trial/safety-scan.json",
+   "summary_log": "logs/model-trial.log",
+   "verifier_raw_log": "logs/model-trial-verifier.log"
+  }
  }
 }
