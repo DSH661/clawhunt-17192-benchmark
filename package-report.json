@@ -434,7 +434,7 @@
    "part": "verification",
    "item": "raw log present & non-empty: logs/check_package.log",
    "ok": true,
-   "detail": "1227 bytes"
+   "detail": "665 bytes"
   },
   {
    "part": "verification",
@@ -614,7 +614,7 @@
    "part": "harbor",
    "item": "timeline.json: >=8 stages with start/end/elapsed and wait fields",
    "ok": true,
-   "detail": "12 stages"
+   "detail": "14 stages"
   },
   {
    "part": "harbor",
@@ -662,7 +662,7 @@
    "part": "harbor",
    "item": "anti-cheat: every check has evidence and passes",
    "ok": true,
-   "detail": "14 checks"
+   "detail": "20 checks"
   },
   {
    "part": "harbor",
@@ -722,7 +722,7 @@
    "part": "provenance",
    "item": "package file count in sane range (110..260) and no file > 2 MB",
    "ok": true,
-   "detail": "222 files"
+   "detail": "235 files"
   },
   {
    "part": "provenance",
