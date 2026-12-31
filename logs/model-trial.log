@@ -1,0 +1,43 @@
+SecureShop #17192 — REAL independent model trial (rework v2)
+session_id: ses_d33a7dffaffe0GwuMina0YkbHo
+model: opencode / deepseek-v4.1-flash-free (variant max) | agent=build | opencode=2.7.0
+sandbox: C:/Users/17893/AppData/Local/Temp/opencode/trials/17192/model-trial-1
+started_utc: 2026-12-31T13:44:17.336Z | idle_utc: 2026-12-31T13:53:43.626Z | idle_outcome: succeeded | elapsed_seconds: 566.29
+messages: 38 (1 user + 36 assistant turns + 1 idle event) | parts: 100 | tool_calls: 63 {"ctx_execute": 12, "edit": 2, "glob": 1, "grep": 1, "read": 4, "shell": 20, "write": 23}
+tokens_session_row: {"cache_read": 2588928, "cache_write": 0, "input": 268620, "output": 36994, "reasoning": 44440}
+tokens_sum_assistant_messages: {"cache_read": 2587136, "cache_write": 0, "input": 164584, "output": 34393, "reasoning": 44439}
+model_changes: 23 files (7 added, 16 modified), +1205/-210 lines, final workspace 68 files
+safety_scan: outside_path_access=0 forbidden_hits=0 network_hits=2 (CORS test literals only) legacy_unchanged=True requirements_changed=[] non_allowed_imports=0
+
+=== Independent verifier run on frozen final workspace (after model session idle) ===
+target_label: trial/model-trial/workspace-final | generated_at_utc: 2026-12-31T13:55:06Z | overall: PASS | passed 71/71 | elapsed 49.31s (setup 8.0s)
+environment: {"django": "5.2.20", "djangorestframework": "3.18.3", "os": "Windows-11-10.0.26100-SP0", "postgresql": "16.10", "psycopg": "3.3.11", "python": "3.12.10", "seed": "20260101 (20000 members / 50000 orders / 10000 tickets)"}
+
+[G] goldens/functional: 11/11 passed
+[P] authz/RBAC/IDOR: 15/15 passed
+[C] credentials/sessions: 10/10 passed
+[I] input/transport: 14/14 passed
+[D] PII at rest/API/log: 5/5 passed
+[E] privacy/DSR: 4/4 passed
+[U] audit chain: 4/4 passed
+[R] regression: 3/3 passed
+[F] performance/concurrency: 5/5 passed
+TOTAL 71/71 passed, 0 failed (71 checks) in 49.3s -> PASS
+
+=== Retained failure records (excerpts from transcript.json / original logs) ===
+1) initial workspace baseline: 18/71 PASS, 53 FAIL -> FAIL (verifier/initial-report.json, logs/verifier-initial.log)
+2) scripted 3-tier baseline v1: empty 18/71 FAIL; partial 65/71 FAIL (D01,D02,U01,U02,U03,E04); full 71/71 PASS (trial/trial.json runs, logs/trial.log)
+3) in-trial failures/retries (full text in transcript.json): seq 5 read error; seq 19 shell error; seq 279 PowerShell NativeCommandError exit 1 while output shows Ran 22 tests OK; seq 289 ImproperlyConfigured (DJANGO_SETTINGS_MODULE missing); seq 299 psycopg UndefinedFunction character varying = integer; seq 359 check --deploy W002 (XFrameOptionsMiddleware) -> fixed and rechecked; final verifier 0 failed
+
+=== Evidence sha256 ===
+a0e4d948743a0bd6ceb83b9d11b172d81ea646bf3e66943ded3d6a2d528bb25d  trial/model-trial/prompt.txt
+7a511e92454a8237d61a684403535040f08aba94d6e5db4ee4837ad1133fa7b1  trial/model-trial/session-meta.json
+e71e013286f191bab49c8531d7713fc24ca15d4c4d2297e9f84a34a95375f13f  trial/model-trial/transcript.json
+d984ed06545c6538f16a1cdf6de48038c1d08662f8730a184dd84510a27e0cd4  trial/model-trial/transcript-manifest.json
+5808ea185bfc5195220e49a81a297636518b845ab8cc211f6c0f5ca1164e5c12  trial/model-trial/process.md
+559f97c4759b28a49282feb3daded93a7ced54536918e2210a5702dad110d6fb  trial/model-trial/diff.patch
+d36dbf91db900f1535645f23e7150bc6c3eeb069279e483b901b30f5e22d443f  trial/model-trial/changed-files.json
+6c0bb36bff9c01b568cf0dfe69df8076fb0fa433c398fd60551fc1aeb3689f88  trial/model-trial/workspace-final.sha256
+66a33baa5127c1ca97a8db44332f8e58fb49af634054c65ceb89b76090b4de7b  trial/model-trial/verifier-report.json
+bbb9346af28da4f6dac41d2bc923b606ac20df0c5951a2054c33f4c35b116abb  trial/model-trial/safety-scan.json
+c862e6c9107e62b6c591bd0dd6ade88124b9a9571703bc6bfc52776ac74d9703  trial/model-trial/README.md
