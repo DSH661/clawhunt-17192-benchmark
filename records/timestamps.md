@@ -24,3 +24,9 @@
 - initial：elapsed_seconds=30.71，setup_seconds=6.37（migrate+seed+ANALYZE+启动 runserver 7s 内）；含 25 次 P95 采样、并发 8×10、R01 遗留 22 tests（0.2s）与 5.8s 真实等待。
 - reference：elapsed_seconds=51.25，setup_seconds=7.42；R01 遗留 22 tests 约 9 s（PBKDF2 1,000,000 轮）。
 - 判别度 10 变体：elapsed_seconds=454.5；变异 14 变异体：elapsed_seconds=695.0；试做三档：empty=31.1s, partial=48.3s, full=49.6s。
+
+## V2 真实模型试做（rework 第 1 轮）时间戳
+
+- 模型会话：`2026-12-31T13:44:17.336Z` → idle `2026-12-31T13:53:43.626Z`（566.29 s，`idle_outcome=succeeded`，OpenCode 会话 `ses_d33a7dffaffe0GwuMina0YkbHo`）。
+- 独立判分：报告生成 `2026-12-31T13:55:06Z`，`elapsed_seconds=49.31`，`setup_seconds=8.0`，overall=PASS 71/71（`trial/model-trial/verifier-report.json`、`logs/model-trial-verifier.log`）。
+- 明细时间线：`trial/model-trial/process.md`、`trial/model-trial/transcript.json`；汇总：`logs/model-trial.log`。
